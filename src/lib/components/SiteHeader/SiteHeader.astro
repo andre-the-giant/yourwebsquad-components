@@ -214,6 +214,18 @@ const menuId = nextId("siteheader-menu");
     </nav>
   </div>
 </header>
+<script is:inline>
+  // Runs before the first paint: the module below is deferred, and until it ran the
+  // header showed its no-JS layout (every submenu open) for a moment on each page.
+  document.querySelectorAll("[data-siteheader]").forEach(function (header) {
+    header.setAttribute("data-siteheader-ready", "");
+    header
+      .querySelectorAll("[data-siteheader-toggle], [data-siteheader-sub]")
+      .forEach(function (button) {
+        button.hidden = false;
+      });
+  });
+</script>
 
 <style>
   .siteheader {
@@ -477,7 +489,8 @@ const menuId = nextId("siteheader-menu");
 <script>
   // Progressive enhancement: everything stays reachable without this script.
   document.querySelectorAll<HTMLElement>("[data-siteheader]").forEach((header) => {
-    if (header.hasAttribute("data-siteheader-ready")) return;
+    if (header.hasAttribute("data-siteheader-bound")) return;
+    header.setAttribute("data-siteheader-bound", "");
     header.setAttribute("data-siteheader-ready", "");
 
     const toggle = header.querySelector<HTMLButtonElement>("[data-siteheader-toggle]");
